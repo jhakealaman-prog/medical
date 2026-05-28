@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Records | MedLab Pro</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#8ff4e3",
+                    "on-primary-container": "#f4fffb",
+                    "surface-container-highest": "#dfe4e1",
+                    "inverse-primary": "#72d8c8",
+                    "surface-dim": "#d6dbd9",
+                    "on-tertiary-fixed": "#171c1f",
+                    "inverse-on-surface": "#edf2ef",
+                    "primary-container": "#008376",
+                    "tertiary-fixed": "#dfe3e7",
+                    "secondary-container": "#aed9ff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e4e9e7",
+                    "on-error-container": "#93000a",
+                    "background": "#f6faf8",
+                    "tertiary-fixed-dim": "#c3c7cb",
+                    "surface-variant": "#dfe4e1",
+                    "outline-variant": "#bdc9c5",
+                    "on-secondary-fixed": "#001e30",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#eaefec",
+                    "on-background": "#171d1b",
+                    "on-surface": "#171d1b",
+                    "on-secondary-fixed-variant": "#1c4a6a",
+                    "on-primary-fixed-variant": "#005047",
+                    "tertiary": "#585d60",
+                    "on-tertiary-fixed-variant": "#43474b",
+                    "secondary-fixed-dim": "#a1cbf0",
+                    "on-tertiary-container": "#fbfcff",
+                    "on-primary-fixed": "#00201c",
+                    "on-surface-variant": "#3d4946",
+                    "surface": "#f6faf8",
+                    "primary": "#00685d",
+                    "surface-bright": "#f6faf8",
+                    "secondary-fixed": "#cbe6ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2c3130",
+                    "outline": "#6d7a77",
+                    "surface-tint": "#006b5f",
+                    "surface-container-low": "#f0f5f2",
+                    "primary-fixed-dim": "#72d8c8",
+                    "on-secondary-container": "#345f80",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#707579",
+                    "secondary": "#376283",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "card-gap": "16px",
+                    "container-padding": "24px",
+                    "gutter": "20px",
+                    "sidebar-width": "260px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-md": ["Manrope"],
+                    "label-bold": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bdc9c5; border-radius: 10px; }
+        .table-row-hover:hover { background-color: rgba(0, 107, 95, 0.02); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed h-screen w-sidebar-width left-0 top-0 flex flex-col py-container-padding z-50" style="background-color: #00685D;">
+<div class="px-6 mb-8">
+<h1 class="text-headline-md font-headline-md font-bold text-surface-container-lowest">ASCLEPIUS Medical &<br> Diagnostic Group Inc.</h1>
+<p class="text-label-bold text-surface-variant/60 font-label-bold">Laboratory Information System</p>
+</div>
+<nav class="flex-1 space-y-1">
+
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Patient.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-bold text-label-bold">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Doctor.html">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-bold text-label-bold">Doctors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Appointment.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-bold text-label-bold">Appointment</span>
+</a>
+
+<a class="flex items-center gap-3 px-3 py-2 bg-surface-variant/20 text-surface-bright rounded-lg mx-2 my-1 opacity-100 transition-colors" href="#">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Medical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Laboratory Result.html">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Laboratory Results</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Agency Referral.html">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Agency Referral</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Prescription.html">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-bold text-label-bold">Prescription</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Biling.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Dental.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Dental</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="X-ray.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">X-Ray</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Psych.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Psych</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-error/80 hover:text-error hover:bg-error/10 mx-2 my-1 opacity-70 transition-colors" href="index.html" onclick="localStorage.clear();">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-bold text-label-bold">Logout</span>
+</a>
+</nav>
+
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-[260px] h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="h-16 bg-surface border-b border-outline-variant flex items-center justify-between px-container-padding shrink-0 z-40">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search by MRN or Patient Name..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container border border-outline-variant rounded text-on-surface-variant text-body-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                        Department
+                    </button>
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container border border-outline-variant rounded text-on-surface-variant text-body-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_month">calendar_month</span>
+                        Date Range
+                    </button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<section class="flex-1 p-container-padding overflow-y-auto">
+<div class="mb-6 flex items-end justify-between">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Patient Records</h2>
+<p class="text-on-surface-variant text-body-md">Manage clinical data and medical histories for all registered patients.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-bold text-label-bold uppercase flex items-center gap-2 shadow-md hover:opacity-95 transition-all active:scale-95" onclick="openModal()">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Create New Record
+                </button>
+</div>
+<!-- Stats Overview - Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-card-gap mb-8">
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="text-on-surface-variant text-label-bold uppercase">Total Patients</p>
+<h3 class="text-headline-lg font-headline-lg mt-1">0</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 text-secondary rounded-lg">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-label-bold uppercase">Active Cases</p>
+<h3 class="text-headline-lg font-headline-lg mt-1">0</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary/10 text-tertiary rounded-lg">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-label-bold uppercase">Pending Reviews</p>
+<h3 class="text-headline-lg font-headline-lg mt-1">0</h3>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-5 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.02)] border-l-4 border-l-primary hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-label-bold uppercase">Accuracy Rate</p>
+<h3 class="text-headline-lg font-headline-lg mt-1">0%</h3>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 text-label-bold font-label-bold text-on-surface-variant uppercase tracking-wider">Patient Name / MRN</th>
+<th class="px-6 py-4 text-label-bold font-label-bold text-on-surface-variant uppercase tracking-wider">Date of Birth</th>
+<th class="px-6 py-4 text-label-bold font-label-bold text-on-surface-variant uppercase tracking-wider">Last Visit</th>
+<th class="px-6 py-4 text-label-bold font-label-bold text-on-surface-variant uppercase tracking-wider">Primary Physician</th>
+<th class="px-6 py-4 text-label-bold font-label-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-label-bold font-label-bold text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr>
+<td colspan="6" class="px-6 py-12 text-center">
+<p class="text-body-md text-on-surface-variant">No patient records found</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface-container-low px-6 py-4 border-t border-outline-variant flex items-center justify-between">
+<p class="text-body-sm text-on-surface-variant">Showing 1-10 of 0 records</p>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded hover:bg-surface-container-high text-on-surface-variant disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary text-label-bold">1</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-high text-on-surface-variant text-label-bold">2</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-high text-on-surface-variant text-label-bold">3</button>
+<span class="mx-1 text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded hover:bg-surface-container-high text-on-surface-variant text-label-bold">1248</button>
+<button class="p-2 rounded hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Progress Tracker for Background Laboratory Tasks (Interactive Microui) -->
+<div class="fixed bottom-6 right-6 w-80 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-2xl p-4 transition-transform translate-y-0 z-50 hover:shadow-3xl hover:scale-[1.02] transition-all duration-300 cursor-pointer" id="task-panel">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<h4 class="text-label-bold font-label-bold uppercase text-on-surface">Lab Processing</h4>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors" onclick="document.getElementById('task-panel').style.display='none'">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[11px] mb-1">
+<span class="font-medium text-on-surface">DNA Sequencing - Batch A4</span>
+<span class="text-primary font-bold">72%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] mb-1">
+<span class="font-medium text-on-surface">Hematology Auto-Scan</span>
+<span class="text-primary font-bold">24%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Medical Record Modal -->
+<div id="medicalRecordModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center">
+<div class="bg-surface-container-lowest rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center sticky top-0 bg-surface-container-lowest z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface">Create New Medical Record</h3>
+<button onclick="closeModal()" class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<form id="medicalRecordForm" class="p-6 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Patient Name *</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="patientName" required placeholder="Enter patient name"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">MRN *</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="mrn" required placeholder="MRN-XXXXX"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Date of Birth</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="date" name="dob"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Gender</label>
+<select class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" name="gender">
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Primary Physician *</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="physician" required placeholder="Dr. Name"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Department *</label>
+<select class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" name="department" required>
+<option value="">Select Department</option>
+<option value="general">General Medicine</option>
+<option value="radiology">Radiology</option>
+<option value="pathology">Pathology</option>
+<option value="laboratory">Laboratory</option>
+<option value="emergency">Emergency</option>
+</select>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Chief Complaint *</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="chiefComplaint" required placeholder="Reason for visit"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Diagnosis *</label>
+<textarea class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none" name="diagnosis" rows="3" required placeholder="Enter diagnosis"></textarea>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Clinical Notes</label>
+<textarea class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none" name="clinicalNotes" rows="4" placeholder="Detailed clinical observations and notes"></textarea>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Prescription / Treatment</label>
+<textarea class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none" name="prescription" rows="3" placeholder="Prescribed medications or treatments"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Blood Pressure</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="bloodPressure" placeholder="120/80 mmHg"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Heart Rate</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="heartRate" placeholder="72 bpm"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Temperature</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="temperature" placeholder="37.0 °C"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Weight</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="weight" placeholder="70 kg"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-bold text-on-surface-variant block">Allergies</label>
+<input class="w-full bg-surface border border-outline-variant/40 rounded-lg px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" name="allergies" placeholder="List any known allergies"/>
+</div>
+<div class="flex gap-3 pt-4">
+<button type="button" onclick="closeModal()" class="flex-1 px-6 py-3 border border-outline-variant rounded-lg text-label-bold text-label-bold hover:bg-surface-container transition-colors">
+Cancel
+</button>
+<button type="submit" class="flex-1 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:brightness-110 transition-all">
+Create Record
+</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+        // Modal functionality
+        function openModal() {
+            const modal = document.getElementById('medicalRecordModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('medicalRecordModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('medicalRecordModal').addEventListener('click', (e) => {
+            if (e.target.id === 'medicalRecordModal') {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Form submission handling
+        const medicalRecordForm = document.getElementById('medicalRecordForm');
+        medicalRecordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = medicalRecordForm.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerHTML = '<span class="animate-spin inline-block mr-2 material-symbols-outlined align-middle" style="font-size: 1.2rem;">progress_activity</span> Saving...';
+            btn.classList.add('opacity-80', 'pointer-events-none');
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="material-symbols-outlined align-middle mr-2">check_circle</span> Record Created';
+                btn.classList.replace('bg-primary', 'bg-emerald-600');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-emerald-600', 'bg-primary');
+                    btn.classList.remove('opacity-80', 'pointer-events-none');
+                    medicalRecordForm.reset();
+                    closeModal();
+                }, 1500);
+            }, 1000);
+        });
+
+        // Simple micro-interaction for search bar focus
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+            searchInput.parentElement.classList.add('shadow-md');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+            searchInput.parentElement.classList.remove('shadow-md');
+        });
+
+        // Simulating record clicks
+        document.querySelectorAll('.table-row-hover').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('bg-primary/5');
+                setTimeout(() => row.classList.remove('bg-primary/5'), 200);
+            });
+        });
+    </script>
+</body></html>

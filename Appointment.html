@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedLab Pro | Appointment Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#3d4946",
+                        "on-primary-fixed": "#00201c",
+                        "surface-tint": "#006b5f",
+                        "primary-container": "#008376",
+                        "surface-container-high": "#e4e9e7",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "surface-container-highest": "#dfe4e1",
+                        "surface-bright": "#f6faf8",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#707579",
+                        "outline-variant": "#bdc9c5",
+                        "on-tertiary-container": "#fbfcff",
+                        "on-secondary-fixed": "#001e30",
+                        "secondary-fixed": "#cbe6ff",
+                        "on-secondary-container": "#345f80",
+                        "tertiary-fixed": "#dfe3e7",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#aed9ff",
+                        "tertiary": "#585d60",
+                        "inverse-surface": "#2c3130",
+                        "on-surface": "#171d1b",
+                        "outline": "#6d7a77",
+                        "surface-container": "#eaefec",
+                        "secondary": "#376283",
+                        "on-secondary-fixed-variant": "#1c4a6a",
+                        "inverse-primary": "#72d8c8",
+                        "primary": "#00685d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f0f5f2",
+                        "surface": "#f6faf8",
+                        "on-primary-container": "#f4fffb",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#a1cbf0",
+                        "primary-fixed-dim": "#72d8c8",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#005047",
+                        "background": "#f6faf8",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "surface-variant": "#dfe4e1",
+                        "surface-dim": "#d6dbd9",
+                        "on-background": "#171d1b",
+                        "primary-fixed": "#8ff4e3",
+                        "on-tertiary-fixed": "#171c1f",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#edf2ef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter": "20px",
+                        "card-gap": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "label-bold": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .w-sidebar { width: 260px; }
+        .ml-sidebar { margin-left: 260px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bdc9c5; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="docked h-screen w-sidebar fixed left-0 top-0 flex flex-col h-full py-6 z-50" style="background-color: #00685D;">
+<div class="px-6 mb-8">
+<h1 class="text-headline-md font-headline-md font-bold text-surface-container-lowest">ASCLEPIUS Medical &<br> Diagnostic Group Inc.</h1>
+<p class="text-label-bold text-surface-variant/60 font-label-bold">Laboratory Information System</p>
+</div>
+<nav class="flex-1 space-y-1">
+
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-bold text-label-bold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Patient.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-bold text-label-bold">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Doctor.html">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-label-bold text-label-bold">Doctors</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-surface-variant/20 text-surface-bright rounded-lg mx-2 my-1 opacity-100 transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-bold text-label-bold">Appointment</span>
+</a>
+
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Medical Records.html">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Medical Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Laboratory Result.html">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Laboratory Results</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Agency Referral.html">
+<span class="material-symbols-outlined">science</span>
+<span class="font-label-bold text-label-bold">Agency Referral</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Prescription.html">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-bold text-label-bold">Prescription</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Biling.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Dental.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Dental</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="X-ray.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">X-Ray</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-surface-variant/70 hover:text-surface-bright mx-2 my-1 opacity-70 hover:bg-surface-variant/10 transition-colors" href="Psych.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-bold text-label-bold">Psych</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-error/80 hover:text-error hover:bg-error/10 mx-2 my-1 opacity-70 transition-colors" href="index.html" onclick="localStorage.clear();">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-bold text-label-bold">Logout</span>
+</a>
+</nav>
+
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="ml-sidebar h-16 sticky top-0 bg-surface dark:bg-surface-dim border-b border-outline-variant/30 flex justify-between items-center px-gutter z-40">
+<div class="flex items-center">
+<h2 class="font-headline-lg text-headline-lg text-primary">Appointments</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/50 rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:outline-none w-64" placeholder="Search patient or MRN..." type="text"/>
+</div>
+<button class="flex items-center text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="ml-sidebar p-gutter flex flex-col gap-gutter">
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-6 rounded-xl flex items-center gap-4 transition-transform hover:scale-[1.01]">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">event_note</span>
+</div>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-1 uppercase">Today's Appointments</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">0</h3>
+</div>
+<div class="ml-auto text-primary font-bold text-label-bold bg-primary/10 px-2 py-1 rounded">
+                    0%
+                </div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-6 rounded-xl flex items-center gap-4 transition-transform hover:scale-[1.01]">
+<div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">how_to_reg</span>
+</div>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-1 uppercase">Pending Check-ins</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">0</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-6 rounded-xl flex items-center gap-4 transition-transform hover:scale-[1.01]">
+<div class="w-12 h-12 bg-error/10 rounded-full flex items-center justify-center text-error">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div>
+<p class="text-label-caps text-on-surface-variant mb-1 uppercase">Cancellations</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">0</h3>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Schedule Table Area -->
+<section class="col-span-12 lg:col-span-9 flex flex-col gap-gutter">
+<!-- Filters & Search Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-4 rounded-xl flex flex-wrap items-center gap-4 hover:shadow-md transition-shadow duration-300">
+<div class="flex flex-1 items-center gap-2">
+<select class="bg-surface border-outline-variant/50 rounded-lg text-body-sm px-3 py-2 outline-none focus:ring-1 focus:ring-primary min-w-[140px]">
+<option>All Departments</option>
+<option>Hematology</option>
+<option>Pathology</option>
+<option>Radiology</option>
+</select>
+<select class="bg-surface border-outline-variant/50 rounded-lg text-body-sm px-3 py-2 outline-none focus:ring-1 focus:ring-primary min-w-[140px]">
+<option>Specialty</option>
+<option>Routine Check</option>
+<option>Emergency</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface border border-outline-variant/50 rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="bg-surface border border-outline-variant/50 rounded-lg p-2 text-on-surface-variant hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+</button>
+</div>
+</div>
+<!-- Split Containers for Appointment Sources -->
+<div class="grid grid-cols-1 gap-gutter">
+<!-- Online Bookings -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300">
+<div class="px-6 py-4 border-b border-outline-variant/20 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">language</span>
+<h4 class="font-headline-md text-headline-md">Online Bookings</h4>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-label-bold font-bold">Total: 0</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/10 bg-surface-container-lowest">
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Time</th>
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Patient</th>
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+</tbody>
+</table>
+</div>
+</div>
+<!-- Walk-in Appointments -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden hover:shadow-md transition-shadow duration-300">
+<div class="px-6 py-4 border-b border-outline-variant/20 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">how_to_reg</span>
+<h4 class="font-headline-md text-headline-md">Walk-ins</h4>
+</div>
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-label-bold font-bold">Total: 0</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/10 bg-surface-container-lowest">
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Time</th>
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Patient</th>
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Pagination Placeholder -->
+<div class="px-6 py-4 flex justify-between items-center bg-surface-container-low border border-outline-variant/30 rounded-xl hover:shadow-md transition-shadow duration-300">
+<span class="text-body-sm text-on-surface-variant">Showing 1 to 10 of 42 entries</span>
+<div class="flex gap-2">
+<button class="px-4 py-1 border border-outline-variant/50 rounded hover:bg-surface transition-all text-body-sm">Previous</button>
+<button class="px-4 py-1 bg-primary text-on-primary rounded hover:brightness-110 transition-all text-body-sm">Next</button>
+</div>
+</div>
+</section>
+<!-- Sidebar Contextual Area -->
+<aside class="col-span-12 lg:col-span-3 flex flex-col gap-gutter">
+<!-- Date Picker / Calendar Mini View -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 hover:shadow-md transition-shadow duration-300">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-label-bold text-label-bold uppercase text-on-surface-variant tracking-wider">Select Date</h4>
+<span class="text-primary material-symbols-outlined cursor-pointer">calendar_today</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<button class="p-1 hover:bg-surface-container rounded-full" onclick="changeMonth(-1)"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<span class="text-body-md font-bold" id="current-month">October 2023</span>
+<button class="p-1 hover:bg-surface-container rounded-full" onclick="changeMonth(1)"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<div class="text-[10px] font-bold text-on-surface-variant/50">S</div>
+<div class="text-[10px] font-bold text-on-surface-variant/50">M</div>
+<div class="text-[10px] font-bold text-on-surface-variant/50">T</div>
+<div class="text-[10px] font-bold text-on-surface-variant/50">W</div>
+<div class="text-[10px] font-bold text-on-surface-variant/50">T</div>
+<div class="text-[10px] font-bold text-on-surface-variant/50">F</div>
+<div class="text-[10px] font-bold text-on-surface-variant/50">S</div>
+<div id="calendar-days" class="contents"></div>
+</div>
+</div>
+</div>
+<!-- Quick Booking Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 mb-gutter hover:shadow-md transition-shadow duration-300">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">person_add</span>
+<h4 class="font-label-bold text-label-bold uppercase text-on-surface-variant tracking-wider">Online Walk-in</h4>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4">Register patients arriving without a prior scheduled appointment.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-2.5 rounded-lg font-label-bold text-label-bold hover:brightness-110 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+        Register Walk-in
+    </button>
+</div><div class="bg-primary/5 border border-primary/20 rounded-xl p-6 hover:shadow-md transition-shadow duration-300">
+<h4 class="font-headline-md text-headline-md text-primary mb-4">Quick Booking</h4>
+<form class="space-y-4">
+<div class="space-y-1">
+<label class="text-label-caps text-on-surface-variant">Patient Search</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-3 py-2 text-body-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Start typing name..." type="text"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-caps text-on-surface-variant">Service Type</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-3 py-2 text-body-sm outline-none">
+<option>General Consultation</option>
+<option>Standard Blood Work</option>
+<option>Imaging / MRI</option>
+</select>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-bold text-label-bold hover:brightness-110 transition-all shadow-lg shadow-primary/10" type="button">
+                            Book Slot
+                        </button>
+</form>
+</div>
+<!-- Daily Pipeline View -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-6 hover:shadow-md transition-shadow duration-300">
+<h4 class="font-label-bold text-label-bold uppercase text-on-surface-variant mb-4">Today's Pipeline</h4>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/30">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-background">
+<span class="material-symbols-outlined text-[14px] text-on-primary">check</span>
+</div>
+<p class="text-body-sm font-bold">Preparation</p>
+<p class="text-[11px] text-on-surface-variant">07:00 AM - 08:30 AM</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-background">
+<span class="material-symbols-outlined text-[14px] text-on-primary animate-pulse">sync</span>
+</div>
+<p class="text-body-sm font-bold">Active Consultations</p>
+<p class="text-[11px] text-on-surface-variant">09:00 AM - 01:00 PM</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full mt-2">
+<div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-surface-container-high border-2 border-outline-variant/30 flex items-center justify-center ring-4 ring-background"></div>
+<p class="text-body-sm text-on-surface-variant">Lab Analysis Phase</p>
+<p class="text-[11px] text-on-surface-variant/50">01:30 PM - 05:00 PM</p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Success Notification Micro-interaction Mockup -->
+<div class="fixed bottom-gutter right-gutter translate-y-20 opacity-0 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-lg shadow-xl transition-all duration-500 flex items-center gap-3 z-50" id="toast">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="text-body-sm font-medium">New appointment confirmed successfully.</span>
+</div>
+<script>
+        // Simple micro-interaction for the 'Book Slot' button
+        const bookBtn = document.querySelector('button[type="button"]');
+        const toast = document.getElementById('toast');
+
+        if (bookBtn) {
+            bookBtn.addEventListener('click', () => {
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            });
+        }
+
+        // Calendar functionality
+        let currentDate = new Date();
+        let selectedDate = new Date();
+        selectedDate.setDate(25); // Default to 25th as shown in the image
+        selectedDate.setMonth(9); // October (0-indexed)
+        selectedDate.setFullYear(2023);
+
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update month display
+            document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
+            
+            // Get first day of month and total days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            const calendarDays = document.getElementById('calendar-days');
+            calendarDays.innerHTML = '';
+            
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = daysInPrevMonth - i;
+                const dayBtn = document.createElement('button');
+                dayBtn.className = 'p-2 text-body-sm rounded-lg text-on-surface-variant/30 hover:bg-surface-container cursor-pointer';
+                dayBtn.textContent = day;
+                dayBtn.disabled = true;
+                calendarDays.appendChild(dayBtn);
+            }
+            
+            // Current month days
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayBtn = document.createElement('button');
+                dayBtn.className = 'p-2 text-body-sm rounded-lg hover:bg-surface-container cursor-pointer transition-all';
+                dayBtn.textContent = day;
+                
+                // Check if this is the selected date
+                if (day === selectedDate.getDate() && 
+                    month === selectedDate.getMonth() && 
+                    year === selectedDate.getFullYear()) {
+                    dayBtn.className = 'p-2 text-body-sm rounded-lg bg-primary text-on-primary font-bold shadow-md cursor-pointer';
+                }
+                
+                // Check if this is today
+                if (day === today.getDate() && 
+                    month === today.getMonth() && 
+                    year === today.getFullYear()) {
+                    dayBtn.classList.add('ring-2', 'ring-primary', 'ring-offset-1');
+                }
+                
+                dayBtn.onclick = () => selectDate(day);
+                calendarDays.appendChild(dayBtn);
+            }
+            
+            // Next month days to fill the grid
+            const totalCells = firstDay + daysInMonth;
+            const remainingCells = 42 - totalCells; // 6 rows x 7 days = 42
+            for (let i = 1; i <= remainingCells && totalCells + i <= 42; i++) {
+                const dayBtn = document.createElement('button');
+                dayBtn.className = 'p-2 text-body-sm rounded-lg text-on-surface-variant/30 hover:bg-surface-container cursor-pointer';
+                dayBtn.textContent = i;
+                dayBtn.disabled = true;
+                calendarDays.appendChild(dayBtn);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function selectDate(day) {
+            selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            renderCalendar();
+            
+            // Optional: Show selected date in a toast or update UI
+            console.log('Selected date:', selectedDate.toLocaleDateString());
+        }
+
+        // Initialize calendar
+        renderCalendar();
+    </script>
+</body></html>
